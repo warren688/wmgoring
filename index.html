@@ -740,7 +740,7 @@ footer{background:#0A0D0B;padding:2rem;border-top:1px solid rgba(242,237,232,.05
   <div id="hubs-anchor"></div>
   <div class="region-bar">
     <span class="region-label">Filter</span>
-    <button class="region-btn active" onclick="filterHubs('all',this)">All 30</button>
+    <button class="region-btn active" onclick="filterHubs('all',this)">All 32</button>
     <button class="region-btn" onclick="filterHubs('cape-town',this)">Cape Town</button>
     <button class="region-btn" onclick="filterHubs('northern',this)">Northern Suburbs</button>
     <button class="region-btn" onclick="filterHubs('stellenbosch',this)">Stellenbosch</button>
@@ -1106,7 +1106,7 @@ footer{background:#0A0D0B;padding:2rem;border-top:1px solid rgba(242,237,232,.05
 <div class="page" id="page-map">
   <div class="map-page">
     <div class="map-filter-bar">
-      <button class="mfb active" onclick="filterMap('all',this)">All 30</button>
+      <button class="mfb active" onclick="filterMap('all',this)">All 32</button>
       <button class="mfb" onclick="filterMap('hub',this)">Trail Hubs</button>
       <button class="mfb wf" onclick="filterMap('wine',this)">Wine Estates</button>
       <button class="mfb tf" onclick="filterMap('teal',this)">Special Destinations</button>
@@ -2379,6 +2379,20 @@ function handleToursForm(e){
 }
 
 
+// New hub pop-up (shows once per browser session, home page only)
+function closeEventModal(){var m=document.getElementById('event-modal');if(m)m.classList.remove('visible');}
+(function(){
+  var KEY='wm_goat_popup_seen';
+  function seen(){try{return sessionStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function mark(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
+  window.addEventListener('load',function(){
+    var h=location.hash; if(h&&h!=='#'&&h!=='#home') return;
+    if(seen()) return;
+    setTimeout(function(){var m=document.getElementById('event-modal');if(m){m.classList.add('visible');mark();}},1200);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeEventModal();});
+})();
+
 // Register service worker for PWA
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
@@ -2532,6 +2546,16 @@ document.addEventListener('click',function(e){
 </div>
 
 <!-- VIDEO LIGHTBOX -->
+<div class="event-modal-overlay" id="event-modal" onclick="if(event.target===this)closeEventModal()" role="dialog" aria-label="New hub: The G.O.A.T at Devonbosch">
+  <div class="event-modal">
+    <button class="event-modal-close" onclick="closeEventModal()" aria-label="Close">&times;</button>
+    <a href="#hub/goat" onclick="closeEventModal()" style="display:block"><img src="goat-popup.jpg" alt="New hub: The G.O.A.T at Devonbosch. Run down but still fun?" width="840" height="1050"></a>
+    <div class="event-modal-footer">
+      <a href="#hub/goat" onclick="closeEventModal()" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#fff;text-decoration:none">New hub 32 · View hub →</a>
+      <button class="event-modal-dismiss" onclick="closeEventModal()">Dismiss</button>
+    </div>
+  </div>
+</div>
 <div id="yt-modal" onclick="closeYTModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center;padding:1.5rem">
   <div onclick="event.stopPropagation()" style="position:relative;width:100%;max-width:900px;aspect-ratio:16/9;background:#000">
     <button onclick="closeYTModal()" style="position:absolute;top:-2.25rem;right:0;background:none;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,237,232,.55);padding:.25rem 0">✕ Close</button>
